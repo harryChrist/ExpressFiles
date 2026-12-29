@@ -198,6 +198,9 @@ const obterDiretorioDestino = (tipo, id) => {
     case 'series-assets':
       if (!id) throw new Error('O campo "id" é obrigatório para o tipo "novel-assets".');
       return `public/series/${id}/assets`;
+    case 'series-characters':
+      if (!id) throw new Error('O campo "id" é obrigatório para o tipo "series-characters".');
+      return `public/series/${id}/characters`;
     case 'stickers':
       if (id) {
         return `public/stickers/${id}`;
@@ -845,6 +848,11 @@ app.get('/series/:id/:name', (req, res, next) => {
 
 app.get('/series/:id/assets/:name', (req, res, next) => {
   const directoryPath = path.join(__dirname, `public/series/${req.params.id}/assets`);
+  servirArquivos(directoryPath, req, res, next);
+});
+
+app.get('/series/:id/characters/:name', (req, res, next) => {
+  const directoryPath = path.join(__dirname, `public/series/${req.params.id}/characters`);
   servirArquivos(directoryPath, req, res, next);
 });
 
